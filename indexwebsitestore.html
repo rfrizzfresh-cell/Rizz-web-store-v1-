@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizz Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Video Background */
+        #bg-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+        
+        /* Overlay untuk meningkatkan keterbacaan */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.85) 0%, rgba(30, 60, 114, 0.8) 100%);
+            z-index: -1;
+        }
+        
+        /* Container utama */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(0, 150, 255, 0.5);
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00a8ff, #0097e6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 168, 255, 0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            color: #a0d2ff;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Konten produk */
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .product-card {
+            background: rgba(20, 40, 80, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 150, 255, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 168, 255, 0.4);
+            border-color: rgba(0, 150, 255, 0.5);
+        }
+        
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .product-number {
+            background: linear-gradient(135deg, #00a8ff, #0097e6);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #4fc3f7;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00e676;
+            text-align: right;
+            margin-top: 10px;
+        }
+        
+        /* Form pembelian */
+        .purchase-form {
+            background: rgba(20, 40, 80, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+        }
+        
+        .purchase-form h2 {
+            color: #4fc3f7;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #a0d2ff;
+            font-weight: 500;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 150, 255, 0.5);
+            background: rgba(10, 25, 47, 0.8);
+            color: white;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: #00a8ff;
+            box-shadow: 0 0 0 2px rgba(0, 168, 255, 0.3);
+        }
+        
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 17px;
+            background: linear-gradient(135deg, #00a8ff, #0097e6);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #0097e6, #0082c9);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 168, 255, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Bagian payment info */
+        .payment-info {
+            background: rgba(20, 40, 80, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 40px;
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .payment-info h2 {
+            color: #4fc3f7;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(10, 25, 47, 0.6);
+            border-radius: 10px;
+        }
+        
+        .payment-method i {
+            font-size: 2rem;
+            color: #00e676;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 2px solid rgba(0, 150, 255, 0.3);
+            color: #a0d2ff;
+        }
+        
+        .whatsapp-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(37, 211, 102, 0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            margin-top: 15px;
+            border: 1px solid rgba(37, 211, 102, 0.5);
+        }
+        
+        .whatsapp-contact i {
+            color: #25D366;
+            font-size: 1.5rem;
+        }
+        
+        /* Modal untuk konfirmasi */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a3a5f 0%, #0d1b2a 100%);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid #00a8ff;
+            box-shadow: 0 15px 35px rgba(0, 168, 255, 0.3);
+        }
+        
+        .modal h3 {
+            color: #4fc3f7;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .modal p {
+            color: #a0d2ff;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .modal-btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .modal-confirm {
+            background: linear-gradient(135deg, #00a8ff, #0097e6);
+            color: white;
+            border: none;
+        }
+        
+        .modal-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: #a0d2ff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Audio player */
+        .audio-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(20, 40, 80, 0.8);
+            border-radius: 50px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid rgba(0, 150, 255, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+        }
+        
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .audio-btn {
+            background: transparent;
+            border: none;
+            color: #4fc3f7;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .audio-btn:hover {
+            color: #00a8ff;
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .payment-method {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .audio-player {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background -->
+    <video autoplay muted loop id="bg-video">
+        <source src="https://rizz-wb.edgeone.app/ssstik.io_@khyzermanico_1767593539615.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="overlay"></div>
+    
+    <!-- Audio Player -->
+    <div class="audio-player">
+        <div class="audio-controls">
+            <button class="audio-btn" id="playBtn">
+                <i class="fas fa-play"></i>
+            </button>
+            <button class="audio-btn" id="pauseBtn">
+                <i class="fas fa-pause"></i>
+            </button>
+            <button class="audio-btn" id="volumeBtn">
+                <i class="fas fa-volume-up"></i>
+            </button>
+        </div>
+        <span style="color: #a0d2ff; font-size: 0.9rem;">Lagu Latar</span>
+    </div>
+    
+    <!-- Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="https://rizz-bw.edgeone.app/Sedia%20Aku%20Sebelum%20Hujan%20-%20Idgatif%20-%20Lyrics%20.%20(1).mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- Konten Utama -->
+    <div class="container">
+        <header>
+            <h1>RIZZ STORE</h1>
+            <p>Menyediakan berbagai layanan digital berkualitas dengan harga terjangkau. Pesan sekarang dan dapatkan produk digital Anda dalam hitungan menit!</p>
+        </header>
+        
+        <div class="products-container">
+            <!-- Produk akan ditampilkan dengan JavaScript -->
+        </div>
+        
+        <div class="purchase-form">
+            <h2>Form Pembelian</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="product">Pilih Produk:</label>
+                    <select id="product" required>
+                        <option value="">-- Pilih Produk --</option>
+                        <!-- Opsi produk akan diisi dengan JavaScript -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">Jumlah:</label>
+                    <input type="number" id="quantity" min="1" value="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">Nama Lengkap:</label>
+                    <input type="text" id="name" placeholder="Masukkan nama lengkap" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="whatsapp">Nomor WhatsApp:</label>
+                    <input type="tel" id="whatsapp" placeholder="Contoh: 085712344567" required>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                </button>
+            </form>
+        </div>
+        
+        <div class="payment-info">
+            <h2>Informasi Pembayaran</h2>
+            <p>Silakan lakukan pembayaran ke salah satu metode berikut:</p>
+            
+            <div class="payment-method">
+                <i class="fas fa-qrcode"></i>
+                <div>
+                    <h3>QRIS</h3>
+                    <p>Scan QRIS melalui aplikasi e-wallet atau mobile banking Anda</p>
+                </div>
+            </div>
+            
+            <div class="payment-method">
+                <i class="fas fa-wallet"></i>
+                <div>
+                    <h3>DANA</h3>
+                    <p>Transfer ke nomor DANA: <strong>085712944112</strong> (Admin Rizz Store)</p>
+                </div>
+            </div>
+            
+            <p style="margin-top: 20px; color: #ffcc00; font-weight: 500;">
+                <i class="fas fa-exclamation-circle"></i> Setelah melakukan pembayaran, konfirmasi dengan mengirim bukti transfer ke WhatsApp admin.
+            </p>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Rizz Store. All rights reserved.</p>
+            <div class="whatsapp-contact">
+                <i class="fab fa-whatsapp"></i>
+                <span>Hubungi Admin: <strong>085712944112</strong></span>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Modal Konfirmasi -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <h3>Konfirmasi Pesanan</h3>
+            <p id="modalMessage">Anda akan mengirim pesanan ke WhatsApp admin. Pastikan data yang diisi sudah benar.</p>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-confirm" id="confirmOrder">Ya, Lanjutkan</button>
+                <button class="modal-btn modal-cancel" id="cancelOrder">Periksa Kembali</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Data produk
+        const products = [
+            { id: 1, name: "PT JASTEB", price: 2000 },
+            { id: 2, name: "PANEL JASTEB", price: 5000 },
+            { id: 3, name: "TEAM RESS", price: 8000 },
+            { id: 4, name: "PANEL PTERODACTYL 3GB", price: 1000 },
+            { id: 5, name: "PANEL PTERODACTYL 6GB", price: 2000 },
+            { id: 6, name: "PANEL PTERODACTYL 9GB", price: 3000 },
+            { id: 7, name: "PANEL PTERODACTYL UNLIMITED", price: 4000 },
+            { id: 8, name: "RESSELER PANEL PTERODACTYL", price: 8000 },
+            { id: 9, name: "JASA PEMBUATAN WEBSITE PAYMENT", price: 2000 },
+            { id: 10, name: "JASA PEMBUATAN WEBSITE STORE", price: 3000 },
+            { id: 11, name: "TUTORIAL MEMBUAT WEBSITE", price: 5000 }
+        ];
+        
+        // Nomor WhatsApp admin
+        const adminWhatsApp = "085712944112";
+        
+        // Inisialisasi halaman
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tampilkan produk
+            renderProducts();
+            
+            // Isi dropdown produk
+            populateProductSelect();
+            
+            // Putar musik latar
+            playBackgroundMusic();
+            
+            // Setup audio player controls
+            setupAudioControls();
+            
+            // Setup form submit handler
+            document.getElementById('orderForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showConfirmationModal();
+            });
+            
+            // Setup modal buttons
+            document.getElementById('confirmOrder').addEventListener('click', sendWhatsAppMessage);
+            document.getElementById('cancelOrder').addEventListener('click', function() {
+                document.getElementById('confirmationModal').style.display = 'none';
+            });
+        });
+        
+        // Fungsi untuk menampilkan produk
+        function renderProducts() {
+            const container = document.querySelector('.products-container');
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                productCard.innerHTML = `
+                    <div class="product-header">
+                        <div class="product-number">${product.id}</div>
+                        <div class="product-title">${product.name}</div>
+                    </div>
+                    <p>Layanan digital berkualitas dengan dukungan penuh dari tim ahli kami.</p>
+                    <div class="product-price">Rp ${product.price.toLocaleString('id-ID')}</div>
+                `;
+                
+                container.appendChild(productCard);
+            });
+        }
+        
+        // Fungsi untuk mengisi dropdown produk
+        function populateProductSelect() {
+            const select = document.getElementById('product');
+            
+            products.forEach(product => {
+                const option = document.createElement('option');
+                option.value = product.id;
+                option.textContent = `${product.id}. ${product.name} - Rp ${product.price.toLocaleString('id-ID')}`;
+                select.appendChild(option);
+            });
+        }
+        
+        // Fungsi untuk memutar musik latar
+        function playBackgroundMusic() {
+            const audio = document.getElementById('bg-music');
+            audio.volume = 0.3;
+            
+            // Mulai dengan volume rendah dan play otomatis
+            setTimeout(() => {
+                audio.play().catch(e => {
+                    console.log("Autoplay diblokir, pengguna perlu interaksi terlebih dahulu.");
+                });
+            }, 1000);
+        }
+        
+        // Fungsi untuk setup kontrol audio
+        function setupAudioControls() {
+            const audio = document.getElementById('bg-music');
+            const playBtn = document.getElementById('playBtn');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const volumeBtn = document.getElementById('volumeBtn');
+            
+            playBtn.addEventListener('click', function() {
+                audio.play();
+            });
+            
+            pauseBtn.addEventListener('click', function() {
+                audio.pause();
+            });
+            
+            volumeBtn.addEventListener('click', function() {
+                if (audio.volume > 0) {
+                    audio.volume = 0;
+                    volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                } else {
+                    audio.volume = 0.3;
+                    volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+            });
+        }
+        
+        // Fungsi untuk menampilkan modal konfirmasi
+        function showConfirmationModal() {
+            const productSelect = document.getElementById('product');
+            const quantity = document.getElementById('quantity').value;
+            const name = document.getElementById('name').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+            
+            // Validasi input
+            if (!productSelect.value || !name || !whatsapp) {
+                alert('Harap lengkapi semua data!');
+                return;
+            }
+            
+            // Dapatkan data produk yang dipilih
+            const selectedProductId = parseInt(productSelect.value);
+            const selectedProduct = products.find(p => p.id === selectedProductId);
+            
+            // Hitung total harga
+            const totalPrice = selectedProduct.price * quantity;
+            
+            // Buat pesan untuk modal
+            const modalMessage = `
+                Anda akan memesan: <strong>${selectedProduct.name}</strong><br>
+                Jumlah: <strong>${quantity}</strong><br>
+                Harga Satuan: <strong>Rp ${selectedProduct.price.toLocaleString('id-ID')}</strong><br>
+                Total Harga: <strong>Rp ${totalPrice.toLocaleString('id-ID')}</strong><br><br>
+                Atas Nama: <strong>${name}</strong><br>
+                WhatsApp: <strong>${whatsapp}</strong><br><br>
+                Pesan akan dikirim ke WhatsApp admin.
+            `;
+            
+            // Tampilkan modal
+            document.getElementById('modalMessage').innerHTML = modalMessage;
+            document.getElementById('confirmationModal').style.display = 'flex';
+        }
+        
+        // Fungsi untuk mengirim pesan ke WhatsApp
+        function sendWhatsAppMessage() {
+            const productSelect = document.getElementById('product');
+            const quantity = document.getElementById('quantity').value;
+            const name = document.getElementById('name').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+            
+            // Dapatkan data produk yang dipilih
+            const selectedProductId = parseInt(productSelect.value);
+            const selectedProduct = products.find(p => p.id === selectedProductId);
+            
+            // Hitung total harga
+            const totalPrice = selectedProduct.price * quantity;
+            
+            // Format pesan WhatsApp
+            const message = `Halo Admin Rizz Store, saya ingin memesan:\n\n` +
+                           `*Produk:* ${selectedProduct.name}\n` +
+                           `*Jumlah:* ${quantity}\n` +
+                           `*Harga Satuan:* Rp ${selectedProduct.price.toLocaleString('id-ID')}\n` +
+                           `*Total Harga:* Rp ${totalPrice.toLocaleString('id-ID')}\n\n` +
+                           `*Data Pemesan:*\n` +
+                           `Nama: ${name}\n` +
+                           `WhatsApp: ${whatsapp}\n\n` +
+                           `Saya sudah melakukan pembayaran via DANA/QRIS.`;
+            
+            // Encode pesan untuk URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Buat URL WhatsApp
+            const whatsappUrl = `https://wa.me/${adminWhatsApp}?text=${encodedMessage}`;
+            
+            // Tutup modal
+            document.getElementById('confirmationModal').style.display = 'none';
+            
+            // Buka WhatsApp di tab baru
+            window.open(whatsappUrl, '_blank');
+            
+            // Reset form
+            document.getElementById('orderForm').reset();
+            document.getElementById('quantity').value = 1;
+            
+            // Tampilkan pesan sukses
+            alert('Pesanan berhasil dibuat! Sekarang Anda akan diarahkan ke WhatsApp untuk mengirim pesan ke admin.');
+        }
+        
+        // Efek visual saat scroll
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            
+            // Terapkan parallax effect pada video background
+            const video = document.getElementById('bg-video');
+            video.style.transform = `translate3d(0px, ${rate}px, 0px)`;
+        });
+    </script>
+</body>
+</html>
